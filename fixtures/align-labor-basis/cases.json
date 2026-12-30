@@ -1,0 +1,211 @@
+[
+  {
+    "operation": "align-labor-basis",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "scheduled-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r3",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r3",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "scheduled-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "supervisors",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "supervisors",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "started-task",
+      "completed": 12
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "align-labor-basis",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "payTask": "entry-r4",
+      "effortTask": "entry-r4",
+      "payCohort": "operators",
+      "effortCohort": "operators",
+      "payUnit": "active-hour",
+      "effortUnit": "active-hour",
+      "output": "completed-task",
+      "completed": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

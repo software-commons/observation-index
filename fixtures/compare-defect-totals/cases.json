@@ -1,0 +1,178 @@
+[
+  {
+    "operation": "compare-defect-totals",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 10,
+      "defective": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 3
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r1",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "part",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 101,
+      "inspected": 101,
+      "defective": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 101,
+      "defective": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 101
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": -1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "compare-defect-totals",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "protocol": "visual-r2",
+      "item": "widget",
+      "lotSize": 100,
+      "inspected": 100,
+      "defective": 100
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]

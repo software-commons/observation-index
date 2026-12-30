@@ -57,6 +57,125 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "report-interval": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "design",
+        "confidence",
+        "minimum",
+        "maximum"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "align-labor-basis": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "task",
+        "cohort",
+        "labor-unit",
+        "output-unit"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "document-switch-costs": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "product",
+        "transition",
+        "currency",
+        "payment"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "measure-completion": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "interaction",
+        "mode",
+        "outcome"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "compare-defect-totals": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "protocol",
+        "item",
+        "lot-size"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "document-follow-up": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "cohort",
+        "metric",
+        "adoption-day",
+        "last-day",
+        "design"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

@@ -1,0 +1,240 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-document-follow-up",
+  "edition": "0.1.0",
+  "source": "252a8f90c61445d1ee417b3adcce4a919c09dd6359c3337ba11c39defd94215d",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require a measured follow-up for the adoption cohort with a matched comparison and a baseline before adoption. This screen alone cannot establish causality.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/document-follow-up",
+    "edition": "0.1.0",
+    "fields": {
+      "cohort": "string",
+      "metric": "string",
+      "adoptionDay": "integer",
+      "lastDay": "integer",
+      "design": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "document-follow-up": {
+        "kind": "rule",
+        "explanation": "Require a measured follow-up for the adoption cohort with a matched comparison and a baseline before adoption. This screen alone cannot establish causality.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "cohort": "string",
+          "metric": "string",
+          "baselineDay": "integer",
+          "followDay": "integer",
+          "origin": "string",
+          "design": "string",
+          "comparison": "boolean",
+          "followed": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "cohort"
+                },
+                {
+                  "input": "cohort"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "metric"
+                },
+                {
+                  "input": "metric"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "origin"
+                },
+                {
+                  "const": "measurement"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "baselineDay"
+                },
+                {
+                  "field": "adoptionDay"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "field": "adoptionDay"
+                },
+                {
+                  "input": "followDay"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "followDay"
+                },
+                {
+                  "field": "lastDay"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "design"
+                },
+                {
+                  "input": "design"
+                }
+              ]
+            },
+            {
+              "input": "comparison"
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "followed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/document-follow-up/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/document-follow-up/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/document-follow-up/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "cohort": {
+          "value": "wave-b",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "metric": {
+          "value": "active-minutes",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "adoptionDay": {
+          "value": 10,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "lastDay": {
+          "value": 40,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "design": {
+          "value": "matched",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "cohort": {
+          "value": "wave-b",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "metric": {
+          "value": "active-minutes",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "adoptionDay": {
+          "value": 10,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "lastDay": {
+          "value": 40,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "design": {
+          "value": "matched",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

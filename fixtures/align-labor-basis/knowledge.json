@@ -1,0 +1,224 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-align-labor-basis",
+  "edition": "0.1.0",
+  "source": "bf71baef0e11a63f421b4ad7339606f751468f75b79fd57a1b6a2329dc4cb393",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Combine pay per labor hour and effort per completed task only when both series use the same labor hour definition, task revision and worker cohort.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/align-labor-basis",
+    "edition": "0.1.0",
+    "fields": {
+      "task": "string",
+      "cohort": "string",
+      "laborUnit": "string",
+      "outputUnit": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "align-labor-basis": {
+        "kind": "rule",
+        "explanation": "Combine pay per labor hour and effort per completed task only when both series use the same labor hour definition, task revision and worker cohort.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "payTask": "string",
+          "effortTask": "string",
+          "payCohort": "string",
+          "effortCohort": "string",
+          "payUnit": "string",
+          "effortUnit": "string",
+          "output": "string",
+          "completed": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "payTask"
+                },
+                {
+                  "field": "task"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "effortTask"
+                },
+                {
+                  "field": "task"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "payCohort"
+                },
+                {
+                  "field": "cohort"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "effortCohort"
+                },
+                {
+                  "field": "cohort"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "payUnit"
+                },
+                {
+                  "field": "laborUnit"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "effortUnit"
+                },
+                {
+                  "field": "laborUnit"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "output"
+                },
+                {
+                  "field": "outputUnit"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "completed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/align-labor-basis/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/align-labor-basis/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/align-labor-basis/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "entry-r4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "cohort": {
+          "value": "operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "laborUnit": {
+          "value": "active-hour",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "outputUnit": {
+          "value": "completed-task",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "task": {
+          "value": "entry-r4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "cohort": {
+          "value": "operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "laborUnit": {
+          "value": "active-hour",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "outputUnit": {
+          "value": "completed-task",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

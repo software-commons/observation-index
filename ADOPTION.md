@@ -19,6 +19,12 @@ Hold the reported value fixed and vary sampling, denominator, unit, period, popu
 
 - [comparable-series](fixtures/comparable-series/knowledge.json) — Compare equal definitions and durations for disjoint half-open windows before or after [7,14). For seven-day windows the latest earlier start is zero. Match population and method. The conflict case disputes `method`.
 - [attribute-count](fixtures/attribute-count/knowledge.json) — Bind a count to a named cohort and subject with a positive sample denominator. A reported zero is admissible. The conflict case disputes `sample`.
+- [report-interval](fixtures/report-interval/knowledge.json) — Report an uncertainty interval only for the named sampling design and confidence level when its endpoints bracket the measured percentage. Keep the point estimate separately. The conflict case disputes `design`.
+- [align-labor-basis](fixtures/align-labor-basis/knowledge.json) — Combine pay per labor hour and effort per completed task only when both series use the same labor hour definition, task revision and worker cohort. The conflict case disputes `laborUnit`.
+- [document-switch-costs](fixtures/document-switch-costs/knowledge.json) — Report a joint purchase and switching cost only for a settled transaction and recorded migration expenses in the same currency and transition. A recorded zero expense is admissible. The conflict case disputes `transition`.
+- [measure-completion](fixtures/measure-completion/knowledge.json) — Use sampled user attempts to report completion for the named interaction and input mode. A checklist pass supplies no measured completion rate. The conflict case disputes `method`.
+- [compare-defect-totals](fixtures/compare-defect-totals/knowledge.json) — Compare raw counts of defective items only for complete inspections of equally sized lots under the same inspection protocol. Sampled lots require a separate analysis. The conflict case disputes `lotSize`.
+- [document-follow-up](fixtures/document-follow-up/knowledge.json) — Require a measured follow-up for the adoption cohort with a matched comparison and a baseline before adoption. This screen alone cannot establish causality. The conflict case disputes `adoptionDay`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

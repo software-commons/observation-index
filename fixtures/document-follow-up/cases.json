@@ -1,0 +1,249 @@
+[
+  {
+    "operation": "document-follow-up",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "forecast",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 9,
+      "followDay": 11,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": false,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "unmatched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 10,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 10,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 40,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 41,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-a",
+      "metric": "active-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-follow-up",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "cohort": "wave-b",
+      "metric": "elapsed-minutes",
+      "baselineDay": 3,
+      "followDay": 24,
+      "origin": "measurement",
+      "design": "matched",
+      "comparison": true,
+      "followed": 18
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

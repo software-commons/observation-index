@@ -1,0 +1,218 @@
+[
+  {
+    "operation": "measure-completion",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "checklist",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 0,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "pointer",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "close-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "conformance",
+      "attempts": 20,
+      "completed": 16,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 0,
+      "completed": 0,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 20,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": 21,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "measure-completion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "interaction": "open-menu",
+      "mode": "keyboard",
+      "method": "user-trial",
+      "outcome": "task-completion",
+      "attempts": 20,
+      "completed": -1,
+      "sampled": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

@@ -1,0 +1,216 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-report-interval",
+  "edition": "0.1.0",
+  "source": "9f0c0f88ac3351343b2ce2e042a786cc8b8185b0d3f5e685c069a659b2a3252e",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Report an uncertainty interval only for the named sampling design and confidence level when its endpoints bracket the measured percentage. Keep the point estimate separately.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/report-interval",
+    "edition": "0.1.0",
+    "fields": {
+      "design": "string",
+      "confidence": "integer",
+      "minimum": "integer",
+      "maximum": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "report-interval": {
+        "kind": "rule",
+        "explanation": "Report an uncertainty interval only for the named sampling design and confidence level when its endpoints bracket the measured percentage. Keep the point estimate separately.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "design": "string",
+          "confidence": "integer",
+          "reported": "boolean",
+          "lower": "integer",
+          "estimate": "integer",
+          "upper": "integer",
+          "sample": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "input": "reported"
+            },
+            {
+              "eq": [
+                {
+                  "field": "design"
+                },
+                {
+                  "input": "design"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "confidence"
+                },
+                {
+                  "input": "confidence"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "sample"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "minimum"
+                },
+                {
+                  "input": "lower"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "lower"
+                },
+                {
+                  "input": "estimate"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "estimate"
+                },
+                {
+                  "input": "upper"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "upper"
+                },
+                {
+                  "field": "maximum"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/report-interval/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/report-interval/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/report-interval/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "design": {
+          "value": "stratified",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "confidence": {
+          "value": 95,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimum": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximum": {
+          "value": 100,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "design": {
+          "value": "stratified",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "confidence": {
+          "value": 95,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimum": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "maximum": {
+          "value": 100,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

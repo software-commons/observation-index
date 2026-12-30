@@ -1,0 +1,218 @@
+[
+  {
+    "operation": "report-interval",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": false,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 0,
+      "estimate": 0,
+      "upper": 5,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "unreported",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 90,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 31,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 29,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": -1,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 101,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 30,
+      "upper": 40,
+      "sample": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "report-interval",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "design": "stratified",
+      "confidence": 95,
+      "reported": true,
+      "lower": 20,
+      "estimate": 100,
+      "upper": 100,
+      "sample": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]
