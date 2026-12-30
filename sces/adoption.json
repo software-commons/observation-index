@@ -1,0 +1,61 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/observation-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "comparable-series": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "metric",
+        "end",
+        "duration"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "attribute-count": {
+      "scope_dimensions": [
+        "subject",
+        "population",
+        "method",
+        "period",
+        "cohort",
+        "sample"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}

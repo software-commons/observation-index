@@ -1,0 +1,204 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-comparable-series",
+  "edition": "0.1.0",
+  "source": "724e270b4a3061b6859f381dee7673c1d3a122f3c9d36ebec35818631067cb1d",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "This strict series compares equal definitions and equal-duration nonoverlapping windows with an explicit shared population and method.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/comparable-series",
+    "edition": "0.1.0",
+    "fields": {
+      "metric": "string",
+      "population": "string",
+      "method": "string",
+      "end": "integer",
+      "duration": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "comparable-series": {
+        "kind": "rule",
+        "explanation": "This strict series compares equal definitions and equal-duration nonoverlapping windows with an explicit shared population and method.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "metric": "string",
+          "population": "string",
+          "method": "string",
+          "start": "integer",
+          "duration": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "metric"
+                },
+                {
+                  "field": "metric"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "population"
+                },
+                {
+                  "field": "population"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "method"
+                },
+                {
+                  "field": "method"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "end"
+                },
+                {
+                  "input": "start"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "duration"
+                },
+                {
+                  "field": "duration"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/comparable-series/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/comparable-series/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/comparable-series/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "metric": {
+          "value": "elapsed-ms",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "population": {
+          "value": "operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "method": {
+          "value": "clock",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "end": {
+          "value": 14,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "duration": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "metric": {
+          "value": "elapsed-ms",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "population": {
+          "value": "operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "method": {
+          "value": "clock",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "end": {
+          "value": 14,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "duration": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

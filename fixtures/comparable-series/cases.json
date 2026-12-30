@@ -1,0 +1,66 @@
+[
+  {
+    "operation": "comparable-series",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 21,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 13,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 14,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 21,
+      "duration": 7
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
