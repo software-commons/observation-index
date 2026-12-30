@@ -4,7 +4,7 @@ Observation Index is intended to preserve comparable observations about demand, 
 
 ## Development status
 
-This repository is in preparation for development. The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for comparable-series, attribute-count, report-interval, align-labor-basis, document-switch-costs, measure-completion, compare-defect-totals, document-follow-up. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

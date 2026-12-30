@@ -1,0 +1,216 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-measure-completion",
+  "edition": "0.1.0",
+  "source": "26a9caa52c195b22682587b671515b22327e571570f34b1dd64e6edd1514d7cb",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Use sampled user attempts to report completion for the named interaction and input mode. A checklist pass supplies no measured completion rate.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/measure-completion",
+    "edition": "0.1.0",
+    "fields": {
+      "interaction": "string",
+      "mode": "string",
+      "method": "string",
+      "outcome": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "measure-completion": {
+        "kind": "rule",
+        "explanation": "Use sampled user attempts to report completion for the named interaction and input mode. A checklist pass supplies no measured completion rate.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "interaction": "string",
+          "mode": "string",
+          "method": "string",
+          "outcome": "string",
+          "attempts": "integer",
+          "completed": "integer",
+          "sampled": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "interaction"
+                },
+                {
+                  "field": "interaction"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "mode"
+                },
+                {
+                  "field": "mode"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "method"
+                },
+                {
+                  "field": "method"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "outcome"
+                },
+                {
+                  "field": "outcome"
+                }
+              ]
+            },
+            {
+              "input": "sampled"
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "attempts"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "completed"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "completed"
+                },
+                {
+                  "input": "attempts"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/measure-completion/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/measure-completion/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/measure-completion/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "interaction": {
+          "value": "open-menu",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "mode": {
+          "value": "keyboard",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "method": {
+          "value": "user-trial",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "outcome": {
+          "value": "task-completion",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "interaction": {
+          "value": "open-menu",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "mode": {
+          "value": "keyboard",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "method": {
+          "value": "user-trial",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "outcome": {
+          "value": "task-completion",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-compare-defect-totals",
+  "edition": "0.1.0",
+  "source": "383def10d1dacd875c4a5dc23683330990e63e661fbe3a8362641aa5115a2169",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Compare raw counts of defective items only for complete inspections of equally sized lots under the same inspection protocol. Sampled lots require a separate analysis.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/compare-defect-totals",
+    "edition": "0.1.0",
+    "fields": {
+      "protocol": "string",
+      "item": "string",
+      "lotSize": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "compare-defect-totals": {
+        "kind": "rule",
+        "explanation": "Compare raw counts of defective items only for complete inspections of equally sized lots under the same inspection protocol. Sampled lots require a separate analysis.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "protocol": "string",
+          "item": "string",
+          "lotSize": "integer",
+          "inspected": "integer",
+          "defective": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "protocol"
+                },
+                {
+                  "field": "protocol"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "item"
+                },
+                {
+                  "field": "item"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "lotSize"
+                },
+                {
+                  "field": "lotSize"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "inspected"
+                },
+                {
+                  "input": "lotSize"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "inspected"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "defective"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "defective"
+                },
+                {
+                  "input": "inspected"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/compare-defect-totals/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/compare-defect-totals/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/compare-defect-totals/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "protocol": {
+          "value": "visual-r2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "item": {
+          "value": "widget",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lotSize": {
+          "value": 100,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "protocol": {
+          "value": "visual-r2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "item": {
+          "value": "widget",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lotSize": {
+          "value": 100,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

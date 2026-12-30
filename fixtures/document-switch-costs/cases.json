@@ -1,0 +1,242 @@
+[
+  {
+    "operation": "document-switch-costs",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "list",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": false,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "list",
+      "paid": 500,
+      "expensesRecorded": false,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-9",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-7",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": -1,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": -1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "dr",
+      "payment": "settled",
+      "paid": 500,
+      "expensesRecorded": true,
+      "migration": 80
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "document-switch-costs",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "product": "editor-2",
+      "purchaseEvent": "move-8",
+      "migrationEvent": "move-8",
+      "currency": "cr",
+      "migrationCurrency": "cr",
+      "payment": "settled",
+      "paid": 0,
+      "expensesRecorded": true,
+      "migration": 0
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]

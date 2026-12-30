@@ -1,0 +1,228 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-document-switch-costs",
+  "edition": "0.1.0",
+  "source": "a5819423de4cfb4a84282153d0db33874d2d3d6faa5a7e37e4a871dadf67b9f1",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Report a joint purchase and switching cost only for a settled transaction and recorded migration expenses in the same currency and transition. A recorded zero expense is admissible.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/document-switch-costs",
+    "edition": "0.1.0",
+    "fields": {
+      "product": "string",
+      "transition": "string",
+      "currency": "string",
+      "payment": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "document-switch-costs": {
+        "kind": "rule",
+        "explanation": "Report a joint purchase and switching cost only for a settled transaction and recorded migration expenses in the same currency and transition. A recorded zero expense is admissible.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "product": "string",
+          "purchaseEvent": "string",
+          "migrationEvent": "string",
+          "currency": "string",
+          "migrationCurrency": "string",
+          "payment": "string",
+          "paid": "integer",
+          "expensesRecorded": "boolean",
+          "migration": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "product"
+                },
+                {
+                  "input": "product"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "transition"
+                },
+                {
+                  "input": "purchaseEvent"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "transition"
+                },
+                {
+                  "input": "migrationEvent"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "currency"
+                },
+                {
+                  "input": "currency"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "currency"
+                },
+                {
+                  "input": "migrationCurrency"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "payment"
+                },
+                {
+                  "input": "payment"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "paid"
+                }
+              ]
+            },
+            {
+              "input": "expensesRecorded"
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "migration"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/document-switch-costs/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/document-switch-costs/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/document-switch-costs/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "product": {
+          "value": "editor-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "transition": {
+          "value": "move-8",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "currency": {
+          "value": "cr",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "payment": {
+          "value": "settled",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "product": {
+          "value": "editor-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "transition": {
+          "value": "move-8",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "currency": {
+          "value": "cr",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "payment": {
+          "value": "settled",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

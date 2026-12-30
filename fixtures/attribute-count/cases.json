@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "attribute-count",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "subject": "task-1",
+      "cohort": "night",
+      "count": 14,
+      "reported": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "attribute-count",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "subject": "task-1",
+      "cohort": "night",
+      "count": 14,
+      "reported": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "attribute-count",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "subject": "task-1",
+      "cohort": "night",
+      "count": 0,
+      "reported": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "attribute-count",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "subject": "task-1",
+      "cohort": "night",
+      "count": 14,
+      "reported": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

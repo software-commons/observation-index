@@ -1,0 +1,231 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-comparable-series",
+  "edition": "0.1.0",
+  "source": "38b2b76514700b8fef1b329252e86aa12e92378892f1feff684a8d1b5ad0fc8a",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Compare equal definitions and durations for disjoint half-open windows before or after [7,14). For seven-day windows the latest earlier start is zero. Match population and method.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/comparable-series",
+    "edition": "0.1.0",
+    "fields": {
+      "metric": "string",
+      "population": "string",
+      "method": "string",
+      "end": "integer",
+      "duration": "integer",
+      "lastEarlierStart": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "comparable-series": {
+        "kind": "rule",
+        "explanation": "Compare equal definitions and durations for disjoint half-open windows before or after [7,14). For seven-day windows the latest earlier start is zero. Match population and method.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "metric": "string",
+          "population": "string",
+          "method": "string",
+          "start": "integer",
+          "duration": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "metric"
+                },
+                {
+                  "field": "metric"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "population"
+                },
+                {
+                  "field": "population"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "method"
+                },
+                {
+                  "field": "method"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "lte": [
+                    {
+                      "input": "start"
+                    },
+                    {
+                      "field": "lastEarlierStart"
+                    }
+                  ]
+                },
+                {
+                  "lte": [
+                    {
+                      "field": "end"
+                    },
+                    {
+                      "input": "start"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "duration"
+                },
+                {
+                  "field": "duration"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/comparable-series/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/comparable-series/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/comparable-series/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "metric": {
+          "value": "elapsed-ms",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "population": {
+          "value": "operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "method": {
+          "value": "clock",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "end": {
+          "value": 14,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "duration": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lastEarlierStart": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "metric": {
+          "value": "elapsed-ms",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "population": {
+          "value": "operators",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "method": {
+          "value": "clock",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "end": {
+          "value": 14,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "duration": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lastEarlierStart": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "observation-index-fixture-attribute-count",
+  "edition": "0.1.0",
+  "source": "457db214035053a6ca4b1f52b786bab7ac4f159d4c70de6aeb16d4f298a8fb1a",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Bind a count to a named cohort and subject with a positive sample denominator. A reported zero is admissible.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "observation-index/attribute-count",
+    "edition": "0.1.0",
+    "fields": {
+      "subject": "string",
+      "cohort": "string",
+      "sample": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "attribute-count": {
+        "kind": "rule",
+        "explanation": "Bind a count to a named cohort and subject with a positive sample denominator. A reported zero is admissible.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "subject": "string",
+          "cohort": "string",
+          "count": "integer",
+          "reported": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "subject"
+                },
+                {
+                  "field": "subject"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "cohort"
+                },
+                {
+                  "field": "cohort"
+                }
+              ]
+            },
+            {
+              "input": "reported"
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "count"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "count"
+                },
+                {
+                  "field": "sample"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/attribute-count/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/attribute-count/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/attribute-count/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "subject": {
+          "value": "task-1",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "cohort": {
+          "value": "night",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "sample": {
+          "value": 100,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "subject": {
+          "value": "task-1",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "cohort": {
+          "value": "night",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "sample": {
+          "value": 100,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}
