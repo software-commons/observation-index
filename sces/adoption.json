@@ -28,7 +28,8 @@
         "period",
         "metric",
         "end",
-        "duration"
+        "duration",
+        "last-earlier-start"
       ],
       "categories": [
         "documented",

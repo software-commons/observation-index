@@ -62,5 +62,69 @@
       "status": "conflicting",
       "value": null
     }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": -1,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 0,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 1,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "comparable-series",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "metric": "elapsed-ms",
+      "population": "operators",
+      "method": "clock",
+      "start": 7,
+      "duration": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
   }
 ]

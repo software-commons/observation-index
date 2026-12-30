@@ -2,12 +2,12 @@
   "contract": "software-commons/1.0",
   "dataset": "observation-index-fixture-comparable-series",
   "edition": "0.1.0",
-  "source": "724e270b4a3061b6859f381dee7673c1d3a122f3c9d36ebec35818631067cb1d",
+  "source": "38b2b76514700b8fef1b329252e86aa12e92378892f1feff684a8d1b5ad0fc8a",
   "requires": [
     "rule"
   ],
   "coverage": {
-    "scope": "This strict series compares equal definitions and equal-duration nonoverlapping windows with an explicit shared population and method.",
+    "scope": "Compare equal definitions and durations for disjoint half-open windows before or after [7,14). For seven-day windows the latest earlier start is zero. Match population and method.",
     "limitations": [
       "Synthetic assumptions only. No real subject or release."
     ],
@@ -23,7 +23,8 @@
       "population": "string",
       "method": "string",
       "end": "integer",
-      "duration": "integer"
+      "duration": "integer",
+      "lastEarlierStart": "integer"
     }
   },
   "rules": {
@@ -31,7 +32,7 @@
     "operations": {
       "comparable-series": {
         "kind": "rule",
-        "explanation": "This strict series compares equal definitions and equal-duration nonoverlapping windows with an explicit shared population and method.",
+        "explanation": "Compare equal definitions and durations for disjoint half-open windows before or after [7,14). For seven-day windows the latest earlier start is zero. Match population and method.",
         "evidence": [
           "fixture"
         ],
@@ -76,12 +77,26 @@
               ]
             },
             {
-              "lte": [
+              "any": [
                 {
-                  "field": "end"
+                  "lte": [
+                    {
+                      "input": "start"
+                    },
+                    {
+                      "field": "lastEarlierStart"
+                    }
+                  ]
                 },
                 {
-                  "input": "start"
+                  "lte": [
+                    {
+                      "field": "end"
+                    },
+                    {
+                      "input": "start"
+                    }
+                  ]
                 }
               ]
             },
@@ -156,6 +171,12 @@
           "evidence": [
             "fixture"
           ]
+        },
+        "lastEarlierStart": {
+          "value": 0,
+          "evidence": [
+            "fixture"
+          ]
         }
       }
     },
@@ -194,6 +215,12 @@
         },
         "duration": {
           "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "lastEarlierStart": {
+          "value": 0,
           "evidence": [
             "fixture"
           ]

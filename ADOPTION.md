@@ -17,7 +17,7 @@ Hold the reported value fixed and vary sampling, denominator, unit, period, popu
 
 ## Proposed operations
 
-- [comparable-series](fixtures/comparable-series/knowledge.json) — This strict series compares equal definitions and equal-duration nonoverlapping windows with an explicit shared population and method. The conflict case disputes `method`.
+- [comparable-series](fixtures/comparable-series/knowledge.json) — Compare equal definitions and durations for disjoint half-open windows before or after [7,14). For seven-day windows the latest earlier start is zero. Match population and method. The conflict case disputes `method`.
 - [attribute-count](fixtures/attribute-count/knowledge.json) — Bind a count to a named cohort and subject with a positive sample denominator. A reported zero is admissible. The conflict case disputes `sample`.
 
 The supported state models a premise inside a synthetic fixture only.
