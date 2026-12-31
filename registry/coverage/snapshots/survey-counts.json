@@ -1,0 +1,155 @@
+{
+  "study_base": "ee73a6fa0805a24de73cce363fd5552f1948cee1",
+  "predecessor": null,
+  "frames": [
+    {
+      "task": "survey-counts-01",
+      "cutoff": "2026-12-31T05:54:53Z",
+      "population": "Two planned count questions in the 2024 Stack Overflow Developer Survey",
+      "method": "Directed public page and correction search. Stopped at terms review.",
+      "planned": [
+        "a0262a4da34f4e1a9d0b4742b9304c75",
+        "bdcb7775e9c2498bade5366beba34cd2"
+      ],
+      "depth": "Locations and terms screened. No count extracted into records.",
+      "open": 2,
+      "examined": 0,
+      "access_holds": 2,
+      "reported_revisions": 0,
+      "admitted": 0,
+      "qualified": 0,
+      "unresolved": [
+        "Access and reuse conditions for both leads"
+      ],
+      "outside": [
+        "Individual answers",
+        "Restricted content"
+      ]
+    },
+    {
+      "task": "survey-counts-02",
+      "cutoff": "2026-12-31T05:58:58Z",
+      "population": "One survey sample and one filtered question in the UK AI adoption survey 2026",
+      "method": "Directed publisher search and inspection of the report and companion aggregate workbook. Later independent checks are separate from discovery.",
+      "planned": [
+        "aa5a335e5456433aa686188afd6a50b3",
+        "ee6ecc2d1000475391fd8f158fd0a700"
+      ],
+      "depth": "Two inspected leads. Separate readings of three reported values. The report and tables share one origin.",
+      "open": 2,
+      "examined": 2,
+      "access_holds": 0,
+      "reported_revisions": 3,
+      "admitted": 0,
+      "qualified": 0,
+      "unresolved": [
+        "Weighted total and displayed sums disagree",
+        "Exact weights, nonresponse effects, revisions and provenance"
+      ],
+      "outside": [
+        "Microdata",
+        "Other studies, technologies, waves and estimates"
+      ]
+    }
+  ],
+  "reconciliation": "Keep both discovery frames and denominators separate. Distinguish report wave, question, filter and weighting. Retain one lead for both bases of the same item.",
+  "comparability": "No series asserted. A series needs Measurement support and all applicable peer inputs. No equivalence to either synthetic fixture.",
+  "evidence": [
+    {
+      "path": "registry/candidates/a0262a4da34f4e1a9d0b4742b9304c75.json",
+      "sha256": "f5aad7f20db418272683563a5d8e98f31d2883dbb8c5bcac79e7f4a57e5568ad"
+    },
+    {
+      "path": "registry/candidates/aa5a335e5456433aa686188afd6a50b3.json",
+      "sha256": "f0b0654eda19ef25f207573b701b91e589fada3831c7438115e15f01696a8d5e"
+    },
+    {
+      "path": "registry/candidates/bdcb7775e9c2498bade5366beba34cd2.json",
+      "sha256": "50926aad0ccbdab2fc993a8b49ae4ca664cc34c712302c5c6db1057d69d5941e"
+    },
+    {
+      "path": "registry/candidates/ee6ecc2d1000475391fd8f158fd0a700.json",
+      "sha256": "e7ed4f28f1efdde26da519e60706df5ba1afe18f0245d1c4a1da1b6b8ecf6372"
+    },
+    {
+      "path": "sces/artifacts/survey-counts-02/research.jsonl",
+      "sha256": "8b693e6571a7c8f084d40a924f6b8d66037cc00e3373bdacc451b7ee26f78e57"
+    },
+    {
+      "path": "sces/artifacts/survey-counts-02/review-arithmetic.md",
+      "sha256": "4481e2407f8eae3ba064bfb3496e9cd2cfad1d75053f21b877b75681527ce28d"
+    },
+    {
+      "path": "sces/artifacts/survey-counts-02/review.jsonl",
+      "sha256": "35c0736e436cc27261658ed6ae09c1b49f0d36872cf8ad810bbf84e916682099"
+    },
+    {
+      "path": "sces/records/claim/uk-ai-2026-b9-raw--1.json",
+      "sha256": "13874801d8551a714b229c666439bab660d3ce6afc9a5290a12933091d2ff4d6"
+    },
+    {
+      "path": "sces/records/claim/uk-ai-2026-b9-weighted--1.json",
+      "sha256": "c76fe8dc9140847091035aa9e38d4ce5ce4bdeb48b50978a3bad47be3a6b0067"
+    },
+    {
+      "path": "sces/records/claim/uk-ai-2026-interviews--1.json",
+      "sha256": "f643397b3fd99f398339a4aae04d01069c2023a275cf3e4ca87c2624168f36a7"
+    },
+    {
+      "path": "sces/records/dependency/uk-ai-2026-b9-raw-report--1.json",
+      "sha256": "73b3975710c0821e85f9434d26199e4b8d8d25e5912612bc1abd94133bc40d8f"
+    },
+    {
+      "path": "sces/records/dependency/uk-ai-2026-b9-raw-tables--1.json",
+      "sha256": "8ea4d650ac039e6c8b0a90987890a851140418e7b995e593812852213e7cb2ae"
+    },
+    {
+      "path": "sces/records/dependency/uk-ai-2026-b9-weighted-report--1.json",
+      "sha256": "8ac9c69b8e056b5e41a811000e8f86ed1a584f1b8a733edf585a34eba53dd389"
+    },
+    {
+      "path": "sces/records/dependency/uk-ai-2026-b9-weighted-tables--1.json",
+      "sha256": "8ba6c763f899d71aa7e64814ff40078ccababc21a5fb4adc41817f504855ae5f"
+    },
+    {
+      "path": "sces/records/dependency/uk-ai-2026-interviews-report--1.json",
+      "sha256": "0fabe57fbe9603acb0ebdb431adb0b87d05f3a462ce569f3e4145784f322185b"
+    },
+    {
+      "path": "sces/records/dependency/uk-ai-2026-interviews-tables--1.json",
+      "sha256": "02fe562aa02da7c58b280172d9af49d636f8040d60e3f4dbbe4efa3a427b7d29"
+    },
+    {
+      "path": "sces/records/source/uk-adoption-2026-report--1.json",
+      "sha256": "8ec9dbc55d64657cb74d7cfae2c94bc7c7d89a14092805e4d9bc793120332e31"
+    },
+    {
+      "path": "sces/records/source/uk-adoption-2026-tables--1.json",
+      "sha256": "55391cef6272b1e196aea6427a7f738fecdde8104458e71e433458f949a6a4e9"
+    },
+    {
+      "path": "sces/records/verification/uk-ai-2026-b9-raw-research--1.json",
+      "sha256": "995ce012bf1bf0588ed761f5f31a16d60b8743bc9424d469171d888c6500fb73"
+    },
+    {
+      "path": "sces/records/verification/uk-ai-2026-b9-raw-review--1.json",
+      "sha256": "c14ac77d640f03e3e229f7e08b0a0b546416607170e28a6a5c392de29fd6f325"
+    },
+    {
+      "path": "sces/records/verification/uk-ai-2026-b9-weighted-research--1.json",
+      "sha256": "fa7c565eeb131e145e221452cd78e57a792cf38ef935368a98c2df22c2b6489a"
+    },
+    {
+      "path": "sces/records/verification/uk-ai-2026-b9-weighted-review--1.json",
+      "sha256": "7629db33cc7f718bd4a6b23d47565f9390e2ddd87433501ae67f0474bb5f4e37"
+    },
+    {
+      "path": "sces/records/verification/uk-ai-2026-interviews-research--1.json",
+      "sha256": "3c5c294594c58988d87252eb13169b2f45f0114d6a7b11b54736e18ea6320772"
+    },
+    {
+      "path": "sces/records/verification/uk-ai-2026-interviews-review--1.json",
+      "sha256": "ef0cdb160a601262e534cba9dd3facb11a41ef51e4424153573c4f8c8e307377"
+    }
+  ]
+}

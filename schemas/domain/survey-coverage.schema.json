@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Survey counts discovery assessment",
+  "type": "object",
+  "properties": {
+    "study_base": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "predecessor": {
+      "type": "null"
+    },
+    "reconciliation": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "comparability": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "population": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "cutoff": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[01][0-9]-[0-3][0-9]T[0-2][0-9]:[0-5][0-9]:[0-5][0-9]Z$"
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "planned": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$",
+              "maxLength": 32
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "depth": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "open": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "examined": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "access_holds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reported_revisions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "admitted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "qualified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unresolved": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "outside": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "task",
+          "population",
+          "cutoff",
+          "method",
+          "planned",
+          "depth",
+          "open",
+          "examined",
+          "access_holds",
+          "reported_revisions",
+          "admitted",
+          "qualified",
+          "unresolved",
+          "outside"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "study_base",
+    "predecessor",
+    "reconciliation",
+    "comparability",
+    "frames",
+    "evidence"
+  ],
+  "additionalProperties": false
+}
