@@ -6,6 +6,21 @@ Observation Index is intended to preserve comparable observations about demand, 
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for comparable-series, attribute-count, report-interval, align-labor-basis, document-switch-costs, measure-completion, compare-defect-totals, document-follow-up. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## Can missing answers reverse a comparison?
+
+Four of five people who answered a question said yes in one group.
+Seven of ten said yes in another. Both groups had ten eligible people.
+Try the [interactive lesson](research/response_example/lesson.md) to see
+which group could lead if everyone answered.
+
+~~~sh
+python -B -m research.response_example.model 10 5 4 10 10 7
+~~~
+
+This synthetic example uses Python 3.12. It compares possible outcomes
+within the two invented groups. It supplies no estimates about a wider
+population or evidence for a comparable series.
+
 ## Purpose
 
 Preserve comparable observations about demand, supply and actual outcomes over time. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
