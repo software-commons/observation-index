@@ -52,6 +52,12 @@ class SurveyCountsTests(unittest.TestCase):
         self.assertEqual({k: record[k] for k in ("kind", "id", "revision")}, ref(kind, name))
         return record
 
+    def test_current_coverage_matches_the_latest_snapshot(self):
+        # Point to the next immutable snapshot when a new frame is reviewed.
+        coverage = ROOT / "registry/coverage"
+        self.assertEqual((coverage / "current.json").read_bytes(),
+                         (coverage / "snapshots/survey-counts.json").read_bytes())
+
     def test_discovery_frames(self):
         validate("coverage", self.snapshot)
         self.assertEqual(self.snapshot["study_base"], "ee73a6fa0805a24de73cce363fd5552f1948cee1")
