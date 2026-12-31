@@ -21,6 +21,22 @@ This synthetic example uses Python 3.12. It compares possible outcomes
 within the two invented groups. It supplies no estimates about a wider
 population or evidence for a comparable series.
 
+## Which businesses are being counted?
+
+A survey can give a total sample, the number interviewed for one question
+and a weighted base for that same item. These answer different questions.
+Follow the [worked example](research/survey-counts-findings.md) from the
+UK survey report to the worksheet, then check the
+[independent reading](research/survey-counts-review.md). The displayed
+weighted total differs from the sum of the displayed groups. The reason
+remains unknown.
+
+The [discovery snapshot](registry/coverage/snapshots/survey-counts.json)
+keeps two studies separate. Three reported values are provisional.
+No observation is admitted. No comparison across studies, estimate of
+prevalence or decision about a product follows from these readings.
+The synthetic lesson above uses none of the survey data.
+
 ## Purpose
 
 Preserve comparable observations about demand, supply and actual outcomes over time. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.

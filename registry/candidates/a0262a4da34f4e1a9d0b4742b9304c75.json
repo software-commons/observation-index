@@ -1,0 +1,10 @@
+{
+  "id": "a0262a4da34f4e1a9d0b4742b9304c75",
+  "task": "survey-counts-01",
+  "origin": "Directed survey count inquiry before source inspection.",
+  "recorded_at": "2026-12-31T05:53:48Z",
+  "target": "2024 Stack Overflow Developer Survey reported analysis pool",
+  "role": "candidate",
+  "state": "open",
+  "reason": "Test whether the methodology states a count of responses retained for analysis."
+}

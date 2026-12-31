@@ -1,0 +1,10 @@
+{
+  "id": "ee6ecc2d1000475391fd8f158fd0a700",
+  "task": "survey-counts-02",
+  "origin": "Directed study of UK government AI adoption survey reporting before retrieval.",
+  "recorded_at": "2026-12-31T05:55:36Z",
+  "target": "Full quantitative survey",
+  "role": "candidate",
+  "state": "open",
+  "reason": "Check for a single unweighted sample size and collection dates in the methods."
+}

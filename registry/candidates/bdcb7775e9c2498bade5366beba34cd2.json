@@ -1,0 +1,10 @@
+{
+  "id": "bdcb7775e9c2498bade5366beba34cd2",
+  "task": "survey-counts-01",
+  "origin": "Directed survey count inquiry before source inspection.",
+  "recorded_at": "2026-12-31T05:53:48Z",
+  "target": "2024 Stack Overflow Developer Survey AI tool use question",
+  "role": "candidate",
+  "state": "open",
+  "reason": "Test whether an unfiltered response count is attached to this item. Exclude individual answers and subgroup estimates."
+}
